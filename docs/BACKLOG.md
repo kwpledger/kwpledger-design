@@ -16,7 +16,7 @@ Released work is in [CHANGELOG.md](CHANGELOG.md).
 
 ## To Do (consumers) ##
 
-- [ ] **1.** Tell the convention-only consumers what moved. The Base44 prompt and Substack settings in PALETTE.md still say SemiBold, now as the default heading weight rather than the only one. Re-apply the Office theme-fonts file: the heading font is now plain Lora.
+- [ ] **1.** Re-apply the Office theme-fonts file on Kevin's machine: the heading font is now plain Lora, with the static four installed so bold and italic map to real faces. This is the last of telling the convention-only consumers what moved. The PALETTE.md wording was already current: the Base44 section and type table name SemiBold 600 as the default since v0.11.0, the pasteable prompt states only the default as the infographic prompt decision requires, and the Substack settings never mention weight.
 
 **Completed Items**
 
