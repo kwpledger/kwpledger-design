@@ -16,11 +16,11 @@ Released work is in [CHANGELOG.md](CHANGELOG.md).
 
 ## To Do (consumers) ##
 
-- [ ] **1.** The remaining pinned consumers take v0.11.0 (`meal-planner`, `runbox-mcp`). Nothing changes on screen until a heading asks for a weight other than 600: `--fw-display` is unchanged and the roman file keeps its name, so preloads still resolve. The two italic files are new and must be copied into each host's `/fonts/` with the others. **v0.12.0 rides the same bump**: `ibm-plex-mono-latin.woff2` is copied with the rest, and is fetched only by a page that sets text in `--font-mono`. `kwpledger-site` takes v0.12.0 on its own. `plankvoice` is the one consumer that uses monospace today, and takes it first (2026-10-24).
-- [ ] **2.** Tell the convention-only consumers what moved. The Base44 prompt and Substack settings in PALETTE.md still say SemiBold, now as the default heading weight rather than the only one. Re-apply the Office theme-fonts file: the heading font is now plain Lora.
+- [ ] **1.** Tell the convention-only consumers what moved. The Base44 prompt and Substack settings in PALETTE.md still say SemiBold, now as the default heading weight rather than the only one. Re-apply the Office theme-fonts file: the heading font is now plain Lora.
 
 **Completed Items**
 
+- [x] The remaining pinned consumers took v0.15.0 (meal-planner#77, runbox-mcp#120), which carries the v0.11.0 font changes and v0.12.0's `ibm-plex-mono-latin.woff2` with it. Recorded in kwpledger-site's KWP-47. 2026-11-22.
 - [x] `smartalarm-pro` took the package at v0.13.0 (smartalarm-pro#4) and moved from hands-on to pinned in CONSUMERS.md. The second Base44 consumer, set up like `plankvoice`. 2026-11-04.
 - [x] `kwpledger-site` took v0.11.0 (kwpledger-site#110): pin moved, both italic files copied into `public/fonts/`. No visible change: the built CSS differs only in its `@font-face` blocks, and screenshots of all 13 pages differ only in anti-aliasing on Lora letter edges. 2026-10-16.
 - [x] Hands-on boxes on #45 (v0.7.0) and #51 (v0.8.0) ticked as acknowledged, nothing to re-apply, and both issues closed. Kevin's call. 2026-09-24.
@@ -29,9 +29,11 @@ Released work is in [CHANGELOG.md](CHANGELOG.md).
 
 ## To Do (tokens) ##
 
-- [ ] **1.** Decide whether a recessed surface and an on-accent foreground belong in the shared system. `meal-planner` defines both locally, `--surface-sunken` and `--accent-fg`, as SPEC §10.3 permits with a stated reason. Its [upstream report](https://github.com/kwpledger/meal-planner/blob/main/docs/UPSTREAM-REPORT.md) makes the case, with derivations and contrast measurements. Adding a semantic token is a minor bump and a conversation with Kevin (SPEC §11). Meal-planner's own reasoning: any consumer with a dark theme hits the on-accent gap. A second consumer hit it on 2026-10-22: PlankVoice's template has a `--primary-foreground` with no upstream token to map it to.
+(none)
+
 **Completed Items**
 
+- [x] Decided that a recessed surface and an on-accent foreground belong in the shared system: `--surface-sunken` and `--accent-fg`, to be added in a minor bump (SPEC §11). Kevin's call; the conversation was averted. `meal-planner` had defined both locally, and PlankVoice hit the on-accent gap on 2026-10-22. The decision is made, not the work: the tokens are not yet in the system, and the consumers drop their local copies after the release. 2026-11-25.
 - [x] IBM Plex Mono added as `--font-mono`, Regular 400 only, no italic, one static file. Kevin chose the face and its shape on 2026-10-22 and the minor bump on 2026-10-24. Released as v0.12.0. Consumers using heavier mono weights (PlankVoice's timers ask for semibold and bold) drop to 400 when they take it. For the record: Hanken Grotesk has no `tnum` feature, but its default digits already share one width (560 units), so a Hanken timer would not jitter either; Plex Mono is a style choice, not a fix. 2026-10-24.
 
 
