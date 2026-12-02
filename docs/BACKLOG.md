@@ -16,10 +16,11 @@ Released work is in [CHANGELOG.md](CHANGELOG.md).
 
 ## To Do (consumers) ##
 
-- [ ] **1.** Re-apply the Office theme-fonts file on Kevin's machine: the heading font is now plain Lora, with the static four installed so bold and italic map to real faces. This is the last of telling the convention-only consumers what moved. The PALETTE.md wording was already current: the Base44 section and type table name SemiBold 600 as the default since v0.11.0, the pasteable prompt states only the default as the infographic prompt decision requires, and the Substack settings never mention weight.
+(none)
 
 **Completed Items**
 
+- [x] Told the convention-only consumers what moved. The Office theme-fonts file was re-applied on Kevin's machine: the heading font is plain Lora, with the static four installed so bold and italic map to real faces. The PALETTE.md wording needed no edit: the Base44 section and type table have named SemiBold 600 as the default since v0.11.0, the pasteable prompt states only the default as the infographic prompt decision requires, and the Substack settings never mention weight. 2026-12-01.
 - [x] The remaining pinned consumers took v0.15.0 (meal-planner#77, runbox-mcp#120), which carries the v0.11.0 font changes and v0.12.0's `ibm-plex-mono-latin.woff2` with it. Recorded in kwpledger-site's KWP-47. 2026-11-22.
 - [x] `smartalarm-pro` took the package at v0.13.0 (smartalarm-pro#4) and moved from hands-on to pinned in CONSUMERS.md. The second Base44 consumer, set up like `plankvoice`. 2026-11-04.
 - [x] `kwpledger-site` took v0.11.0 (kwpledger-site#110): pin moved, both italic files copied into `public/fonts/`. No visible change: the built CSS differs only in its `@font-face` blocks, and screenshots of all 13 pages differ only in anti-aliasing on Lora letter edges. 2026-10-16.
