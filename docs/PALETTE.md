@@ -164,6 +164,8 @@ Same structure as the categorical slots: the **surface** is the fill, the **text
 
 A color-coded legend with no text is not acceptable output, however good it looks. This is an accessibility requirement, and it is also what makes every value on this page safe to change later without breaking anyone's understanding of the interface.
 
+**Scope:** that is the rule on the website and its page formats. In web apps and games, color may tell *kinds* apart (the ring colors, one color per tile type) without a label on each; a state or outcome still needs a second carrier such as shape. SPEC §8.1–8.3 has the reasoning and what is still open.
+
 ---
 
 ## Type
