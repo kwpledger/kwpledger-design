@@ -9,6 +9,13 @@ version below is real, not reconstructed. Dates are GitHub's release dates
 bumped `package.json`.
 
 
+## v0.16.0 — 2026-12-09
+
+- [x] SPEC §8 now says where the color rule is strict. Every color-coded axis carrying a text label is the rule on kwpledger.com and its page formats; web apps and games get more room (§8.1). Color may tell kinds apart (ring colors, one color per tile type); it may not alone carry a state or outcome, and the test is whether a reader who could not see the hue would still know what is happening (§8.2). §8.3 records that "carrying meaning" is loosely defined and Kevin expects to revise it.
+- [x] The one-line statements of the rule in `AGENTS.md`, `README.md`, `PALETTE.md` and the Claude design system's README now carry the scope.
+
+A minor, not a patch: a rule moved, though no token, font or gate did. `npm run verify` reports identical values. Consumers bump the pin and have nothing to re-apply.
+
 ## v0.15.0 — 2026-11-20
 
 - [x] New consumer: the Swiss deck, a PowerPoint template in one typeface (Hanken Grotesk, Plex Mono labels) on a 12-column grid, with 18 layouts on one Slide Master. The band, a live slide number and the grid guides sit on the master. `office/swiss-deck/Swiss-Deck-Template.potx` is the built file, and `office/swiss-deck/` has its generator (its own `package.json`, so the root stays dependency-free). Colours are read from `tokens/base.css` at build time, and the theme slots are `office/theme-colors/kwp-design.xml`, unchanged. Spec: [swiss-deck-design-system.md](swiss-deck-design-system.md).

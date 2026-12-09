@@ -312,6 +312,24 @@ naming the file.
 
 It is an accessibility requirement first. It also has a practical payoff that is easy to miss: because nothing depends on color alone, **the palette can change later without breaking comprehension.** That is what makes the values in this repo safe to revise.
 
+### 8.1 The strict form is for the website; apps and games get more room
+
+**Stated as a scope, not left implied** (Kevin, 2026-12-09). The rule above, with every color-coded axis carrying a text label, is the rule **on kwpledger.com** and on the pages and formats built to read like it: posts, infographics, decks, the newsletter. It is *not* equally strict in **web apps and games**. An interface has other ways to carry state (shape, position, size, motion, a thickened edge) and not every game tile has room for a word. Apps use those, and use color for what it is good at.
+
+This was stated to a model that had applied the website form to a game, and it had to be restated, because the site rule reads as universal when it is written without its scope. **Do not read this section as universal in either direction:** an app is not held to the site's label-everything form, and the site is not loosened by anything here. Where a surface is neither obviously the site nor obviously an app, the stricter form holds until Kevin says otherwise.
+
+### 8.2 Telling kinds apart is not carrying meaning
+
+Color may **differentiate types**: the ring colors, the dots on the home page that follow them, one color per kind of tile in a game. That is identification, and it is fine anywhere.
+
+What color may not do, on the site, is be the only thing that says *what something means*: a state, an outcome, a claim. A working test: **if a reader could not see the hue, would they still know what is happening?** In an app, state and outcome pass that test by some other route (a shape, a position, a word), and the hue is then free to separate the kinds.
+
+The case this came from: a pairing game where a tile can be selected, lit up as a candidate, or circled. The three states are told apart by shape (the tile lifts; its square border thickens; a round ring goes around it), and color separately marks which *type* of thing the tile is. Neither does the other's job.
+
+### 8.3 Not settled
+
+"Carrying meaning" is loosely defined, and Kevin expects to revise this rule (2026-12-09). Until he does: the site rule stands as written, apps use the §8.2 test, and a case that does not clearly pass it gets a non-color carrier added, which costs little. §5.7 (every status carries text) is not changed by this section.
+
 ---
 
 ## 9. What consumers may and may not do

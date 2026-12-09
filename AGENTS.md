@@ -54,7 +54,7 @@ docs/              # SPEC.md is the contract; index in docs/README.md
 - **Consumers reference semantic tokens only**, never raw palette values.
 - **Categorical slots are numbered, never named for their hue** (`--data-1`, not "the red one"); **status tokens are named for their meaning, never numbered.** Never map a status onto `--data-n` or the reverse: slots are reassignable, meanings are not.
 - **Status is authored louder than categorical** (higher chroma per role, still under the ceiling), so an error cannot read as an ordinary category at the same hue. Gated.
-- **Color is always reinforcement, never the sole carrier.** Every color-coded axis carries a text label — an accessibility requirement, and what makes these values safe to change later.
+- **On the website, color is always reinforcement, never the sole carrier.** Every color-coded axis carries a text label — an accessibility requirement, and what makes these values safe to change later. **Web apps and games are more flexible** (SPEC §8.1–8.3): color may tell *kinds* apart, as ring colors do; it still may not alone carry a state or outcome. Don't apply the site form to an app unprompted.
 - **Author light and dark together.** Neither is derivable from the other: the lightness that keeps eight hues in sRGB differs between themes.
 - **Never exceed the chroma ceiling of 0.091** (`--teal-300`). Stately, not neon, as a number a script can check.
 - **Never let a value clip out of sRGB.** A clipped color is silently off its authored lightness, breaking parity with no warning.
