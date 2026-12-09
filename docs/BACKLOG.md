@@ -10,6 +10,15 @@ changes need a conversation with Kevin; this is where a specific one waits for
 it. The version in the title is a milestone, not a claim about the next
 number: Kevin owns `x.` and `x.y` here (AGENTS.md, "Who may move which digit").
 
+**TickTick mirrors this file** (Kevin, 2026-11-22): he reads the board there
+more easily than in GitHub. An open decision gets a task under the
+"kwpledger/kwpledger-design Backlog" super task in TickTick's *Coding, Apps, and
+Games* list, never top-level, and the task is completed when the decision is
+made. Do both in the same session when the TickTick connector is reachable.
+When it is not, say so in the hand-off so Kevin can do it, and never report a
+task as updated that was not. TickTick is a view; this file wins any
+disagreement.
+
 No ID scheme yet; if the file grows past a handful of items, add one then.
 Released work is in [CHANGELOG.md](CHANGELOG.md).
 
