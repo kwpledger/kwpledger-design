@@ -9,6 +9,13 @@ version below is real, not reconstructed. Dates are GitHub's release dates
 bumped `package.json`.
 
 
+## v0.17.0 — 2026-12-10
+
+- [x] SPEC §8.1 settles two points left open in v0.16.0. A subdomain's landing page or title screen is held to the site form of the color rule, with the app latitude starting inside it. Status is not exempt in apps and games: §5.7 applies in full.
+- [x] The short statements of the rule in `AGENTS.md`, `README.md`, `PALETTE.md` and the Claude design system's README carry both points.
+
+A minor, not a patch: a rule was clarified, though no token, font or gate moved. `npm run verify` reports identical values. Consumers bump the pin and have nothing to re-apply.
+
 ## v0.16.0 — 2026-12-09
 
 - [x] SPEC §8 now says where the color rule is strict. Every color-coded axis carrying a text label is the rule on kwpledger.com and its page formats; web apps and games get more room (§8.1). Color may tell kinds apart (ring colors, one color per tile type); it may not alone carry a state or outcome, and the test is whether a reader who could not see the hue would still know what is happening (§8.2). §8.3 records that "carrying meaning" is loosely defined and Kevin expects to revise it.

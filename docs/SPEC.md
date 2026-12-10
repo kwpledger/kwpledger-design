@@ -318,6 +318,10 @@ It is an accessibility requirement first. It also has a practical payoff that is
 
 This was stated to a model that had applied the website form to a game, and it had to be restated, because the site rule reads as universal when it is written without its scope. **Do not read this section as universal in either direction:** an app is not held to the site's label-everything form, and the site is not loosened by anything here. Where a surface is neither obviously the site nor obviously an app, the stricter form holds until Kevin says otherwise.
 
+**A subdomain's front page is held to the site form** (Kevin, 2026-12-10). The landing page or title screen of a web app or game is its entry surface, and §10 item 1 already says that surface should read as belonging to the family. Its interior is where the app latitude starts, and how much it gets depends on how the property is categorized: a web app or game is flexible inside, and a subdomain that is really a set of pages is not. The further inside, the more room, as §10 says.
+
+**Status is not exempt anywhere** (Kevin, 2026-12-10). Apps and games carry the §5.7 rule in full: every status carries text, and usually an icon. The room in this section is for telling kinds apart, not for status.
+
 ### 8.2 Telling kinds apart is not carrying meaning
 
 Color may **differentiate types**: the ring colors, the dots on the home page that follow them, one color per kind of tile in a game. That is identification, and it is fine anywhere.
@@ -328,7 +332,7 @@ The case this came from: a pairing game where a tile can be selected, lit up as 
 
 ### 8.3 Not settled
 
-"Carrying meaning" is loosely defined, and Kevin expects to revise this rule (2026-12-09). Until he does: the site rule stands as written, apps use the §8.2 test, and a case that does not clearly pass it gets a non-color carrier added, which costs little. §5.7 (every status carries text) is not changed by this section.
+"Carrying meaning" is loosely defined, and Kevin expects to revise this rule (2026-12-09). Until he does: the site rule stands as written, apps use the §8.2 test, and a case that does not clearly pass it gets a non-color carrier added, which costs little. The entry-surface and status points in §8.1 are settled and are not part of what is open.
 
 ---
 

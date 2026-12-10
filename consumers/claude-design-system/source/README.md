@@ -36,7 +36,7 @@ The colors come in three layers, and each layer reaches exactly one layer down.
 
 Every color-coded axis (category, status, ring) carries a text label beside it. That is an accessibility requirement, and it is what makes these values safe to change later.
 
-That is the rule on the website and its page formats (posts, infographics, decks). **Web apps and games get more room:** color may tell *kinds* apart, as ring colors do, without a label on each. A state or outcome still needs a second carrier, such as shape or position. Test: if the reader could not see the hue, would they still know what is happening? Do not apply the website form to an app unprompted, and do not loosen the website because of this.
+That is the rule on the website and its page formats (posts, infographics, decks). **Web apps and games get more room:** color may tell *kinds* apart, as ring colors do, without a label on each. A state or outcome still needs a second carrier, such as shape or position, and status always carries text, apps included. A subdomain's landing page or title screen keeps the website form; only its interior gets the room. Test: if the reader could not see the hue, would they still know what is happening? Do not apply the website form to an app unprompted, and do not loosen the website because of this.
 
 ## Chroma ceiling: 0.091
 

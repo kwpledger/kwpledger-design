@@ -133,7 +133,7 @@ If changing a font or a hex value here breaks a downstream property, the problem
 
 Take them **in order.** If you need three, use 1, 2, 3 — not your three favorites. Consistent ordering is what makes two different apps look related.
 
-**Color is always reinforcement, never the sole carrier of meaning.** Every color-coded axis carries a text label beside it. That is an accessibility requirement, and it is also what makes these values safe to change later. That is the rule on the website. Web apps and games get more room: color may tell kinds apart, but state and outcome still need a second carrier such as shape. See [SPEC §8](docs/SPEC.md).
+**Color is always reinforcement, never the sole carrier of meaning.** Every color-coded axis carries a text label beside it. That is an accessibility requirement, and it is also what makes these values safe to change later. That is the rule on the website. Web apps and games get more room: color may tell kinds apart, but state and outcome still need a second carrier such as shape, and status always carries text. A subdomain's landing page keeps the site form. See [SPEC §8](docs/SPEC.md).
 
 ---
 
