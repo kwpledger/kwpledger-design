@@ -63,3 +63,12 @@ Released work is in [CHANGELOG.md](CHANGELOG.md).
 **Completed Items**
 
 (none)
+
+
+## To Do (polish — lower priority, non-blocking) ##
+
+- [ ] **1.** Decide whether to host the `design-system/` cards at a subdomain (for example `design.kwpledger.com`) with one index page, so "can I see your design system?" has a URL. No due date; Kevin is leaning yes, "better to have and not need" (2026-12-16). For: kwpledger.com shows the system only in practice, and only part of it, since it deliberately does not import `categorical.css` or `status.css` (SPEC §9) and shows none of the fixed-canvas formats. Against: one more thing to keep running. The cost is smaller than it looks. The foundation cards import the live token files, and no card names a version, so a bump changes nothing in them if the subdomain deploys from `main`. Serving from a domain root also lets `fonts.css`'s absolute `/fonts/` paths resolve, which they cannot when the cards are opened from a folder. Hosting is a view of the tokens, not a new source of truth, and not a Figma copy.
+
+**Completed Items**
+
+(none)
