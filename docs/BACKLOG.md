@@ -1,6 +1,6 @@
 # These things need to be done in kwpledger-design v1.0 #
 
-Current release: **v0.17.0** (2026-12-10). Format: [BACKLOG-FORMAT](BACKLOG-FORMAT.md).
+Current release: **v0.18.0** (2027-01-01). Format: [BACKLOG-FORMAT](BACKLOG-FORMAT.md).
 
 **This repo's addition to the format: open decisions only.** [SPEC.md](SPEC.md)
 is the contract and [AGENTS.md](../AGENTS.md) the working agreement; this file
@@ -25,7 +25,7 @@ Released work is in [CHANGELOG.md](CHANGELOG.md).
 
 ## To Do (consumers) ##
 
-(none)
+- [ ] **1.** Consumers take v0.18.0. `meal-planner` drops its local `--surface-sunken` and `--accent-fg` blocks from `src/index.css`; the names and values are the same, so its `@theme` bridge and its components do not change. `plankvoice` maps the template's `--primary-foreground` onto `--accent-fg`, and can point its local `--surface-tint` at `--surface-sunken` (a slightly different value, so look at it). `kwpledger-site` sets two on-accent labels (the theme toggle's selected option and the `.entry__jump` link) from `--surface` because this token did not exist; it can use `--accent-fg`. `smartalarm-pro` is on the same template as `plankvoice`, so check its `--primary-foreground` too.
 
 **Completed Items**
 
@@ -43,7 +43,6 @@ Released work is in [CHANGELOG.md](CHANGELOG.md).
 
 **Completed Items**
 
-- [x] Decided that a recessed surface and an on-accent foreground belong in the shared system: `--surface-sunken` and `--accent-fg`, to be added in a minor bump (SPEC §11). Kevin's call; the conversation was averted. `meal-planner` had defined both locally, and PlankVoice hit the on-accent gap on 2026-10-22. The decision is made, not the work: the tokens are not yet in the system, and the consumers drop their local copies after the release. 2026-11-25.
 - [x] IBM Plex Mono added as `--font-mono`, Regular 400 only, no italic, one static file. Kevin chose the face and its shape on 2026-10-22 and the minor bump on 2026-10-24. Released as v0.12.0. Consumers using heavier mono weights (PlankVoice's timers ask for semibold and bold) drop to 400 when they take it. For the record: Hanken Grotesk has no `tnum` feature, but its default digits already share one width (560 units), so a Hanken timer would not jitter either; Plex Mono is a style choice, not a fix. 2026-10-24.
 
 

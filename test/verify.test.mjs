@@ -116,6 +116,54 @@ test('rejects a missing base semantic token', () => {
   assert.match(out, /--surface-card is missing/);
 });
 
+/*
+ * ---- --surface-sunken and --accent-fg (v0.18.0) ----
+ *
+ * The defects these gates exist for, reproduced: a white label on the dark
+ * accent, and a recessed surface nobody can see. Dark mutations hit BOTH dark
+ * blocks, or the parity gate would reject them first and prove nothing here.
+ */
+for (const tok of ['surface-sunken', 'accent-fg', 'accent-hover']) {
+  test(`rejects a missing --${tok}`, () => {
+    const { status, out } = runWith(({ edit }) => edit('base.css', drop(new RegExp(`^\\s*--${tok}:`))));
+    assert.equal(status, 1, out);
+    assert.match(out, new RegExp(`light: --${tok} is missing`));
+  });
+}
+
+test('rejects white left on the dark accent, at rest and on hover', () => {
+  const { status, out } = runWith(({ edit }) =>
+    edit('base.css', (css) => css.replaceAll('--accent-fg: var(--navy-900)', '--accent-fg: var(--paper-0)')),
+  );
+  assert.equal(status, 1, out);
+  assert.match(out, /base dark: --accent-fg on --accent is 2\.23:1/);
+  assert.match(out, /base dark: --accent-fg on --accent-hover is 1\.64:1/);
+});
+
+test('rejects --accent-fg with no dark value, which would inherit the light one', () => {
+  const { status, out } = runWith(({ edit }) => edit('base.css', drop(/--accent-fg: var\(--navy-900\)/)));
+  assert.equal(status, 1, out);
+  assert.match(out, /base dark: --accent-fg on --accent is/);
+});
+
+test('rejects a recessed surface that is fainter than the page/card step', () => {
+  // #142535: between the card and the real value. Text still clears AA on it.
+  const { status, out } = runWith(({ edit }) =>
+    edit('base.css', (css) => css.replace('--navy-700: #182b3c', '--navy-700: #142535')),
+  );
+  assert.equal(status, 1, out);
+  assert.match(out, /base dark: --surface-sunken on --surface-card is .* would not read as recessed/);
+  assert.doesNotMatch(out, /on --surface-sunken is/, 'only the recess gate should bite');
+});
+
+test('rejects text that fails on the recessed surface', () => {
+  const { status, out } = runWith(({ edit }) =>
+    edit('base.css', (css) => css.replace('--sand-100: #e5e3dd', '--sand-100: #c4c2bc')),
+  );
+  assert.equal(status, 1, out);
+  assert.match(out, /base light: --fg-muted on --surface-sunken is/);
+});
+
 test('rejects a ninth slot added without updating the declared count', () => {
   const { status, out } = runWith(({ edit }) =>
     edit('categorical.css', (css) =>

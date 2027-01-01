@@ -1,11 +1,11 @@
-<!-- @dsCard group="Colors" name="Semantic color" subtitle="The seven roles components are allowed to use" -->
+<!-- @dsCard group="Colors" name="Semantic color" subtitle="The nine roles components are allowed to use" -->
 <meta charset="utf-8">
 <title>Semantic color — kwp design</title>
 <link rel="stylesheet" href="../_lib/card.css">
 
 <div class="card-head">
   <h1>Semantic color</h1>
-  <p>Layer 2. These seven roles are the <em>only</em> colors a component may reference. They remap
+  <p>Layer 2. These nine roles are the <em>only</em> colors a component may reference. They remap
      between light and dark; the palette underneath them does not.</p>
 </div>
 
@@ -20,6 +20,8 @@
     <div class="meta"><code class="token">--surface</code><span class="role">Page ground</span></div></div>
   <div class="swatch"><div class="chip" style="background:var(--surface-card)"></div>
     <div class="meta"><code class="token">--surface-card</code><span class="role">Raised panel</span></div></div>
+  <div class="swatch"><div class="chip" style="background:var(--surface-sunken)"></div>
+    <div class="meta"><code class="token">--surface-sunken</code><span class="role">Recessed inside a card</span></div></div>
   <div class="swatch"><div class="chip" style="background:var(--fg)"></div>
     <div class="meta"><code class="token">--fg</code><span class="role">Body text</span></div></div>
   <div class="swatch"><div class="chip" style="background:var(--fg-muted)"></div>
@@ -28,6 +30,8 @@
     <div class="meta"><code class="token">--accent</code><span class="role">Interactive</span></div></div>
   <div class="swatch"><div class="chip" style="background:var(--accent-hover)"></div>
     <div class="meta"><code class="token">--accent-hover</code><span class="role">Interactive, hovered</span></div></div>
+  <div class="swatch"><div class="chip" style="background:var(--accent-fg)"></div>
+    <div class="meta"><code class="token">--accent-fg</code><span class="role">Text on an accent fill</span></div></div>
   <div class="swatch"><div class="chip" style="background:var(--border)"></div>
     <div class="meta"><code class="token">--border</code><span class="role">Hairlines, edges</span></div></div>
 </div>
@@ -40,6 +44,10 @@
     <h3 style="margin:0 0 var(--space-2xs); font-family:var(--font-display); font-weight:var(--fw-display); font-size:var(--step-2)">Most systems don't fit</h3>
     <p style="margin:0 0 var(--space-s); color:var(--fg-muted)">Secondary text sits at <code>--fg-muted</code> and still clears AA against the card.</p>
     <a href="#" style="color:var(--accent); font-weight:600; text-decoration:none; border-bottom:2px solid var(--accent)">An interactive thing</a>
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-xs); margin-top:var(--space-s)">
+      <span style="padding:var(--space-2xs) var(--space-s); background:var(--accent); color:var(--accent-fg); font-weight:600; border-radius:6px">On the accent</span>
+      <span style="padding:var(--space-2xs) var(--space-s); background:var(--surface-sunken); border-radius:6px">Recessed in the card</span>
+    </div>
   </div>
 </section>
 

@@ -55,7 +55,10 @@ const GATES = {
 const CATEGORICAL_SLOTS = 8; // --data-1 … --data-8; SPEC.md §4
 const ROLES = ['surface', 'fg', 'border'];
 const THEMES = ['light', 'dark'];
-const SEMANTIC_TOKENS = ['fg', 'fg-muted', 'accent', 'surface', 'surface-card'];
+const SEMANTIC_TOKENS = [
+  'fg', 'fg-muted', 'accent', 'accent-hover', 'accent-fg',
+  'surface', 'surface-card', 'surface-sunken',
+];
 
 /*
  * The status layer shares the categorical hue space on purpose (red danger at
@@ -321,12 +324,29 @@ for (const theme of ['light', 'dark']) {
     ['fg', 'surface-card'],
     ['fg-muted', 'surface-card'],
     ['accent', 'surface-card'],
+    ['fg', 'surface-sunken'],
+    ['fg-muted', 'surface-sunken'],
+    ['accent', 'surface-sunken'],
+    // The label on an accent fill. --accent crosses the lightness midpoint
+    // between themes, so this pair has to hold in both, hover included.
+    ['accent-fg', 'accent'],
+    ['accent-fg', 'accent-hover'],
   ]) {
     const c = contrast(hexToRgb(s[fgTok]), hexToRgb(s[bgTok]));
     console.log(`  --${fgTok} on --${bgTok}`.padEnd(34), c.toFixed(2).padStart(6), ok(c, GATES.semanticText));
     if (c < GATES.semanticText)
       fail(`base ${theme}: --${fgTok} on --${bgTok} is ${c.toFixed(2)}:1, gate ${GATES.semanticText}`);
   }
+
+  // Recessed has to be VISIBLE against the card it sits in. The bar is the
+  // system's own page/card step in the same theme, not an invented number:
+  // WCAG ratios compress between near-identical surfaces. SPEC.md §3.1.
+  const card = hexToRgb(s['surface-card']);
+  const sunken = contrast(hexToRgb(s['surface-sunken']), card);
+  const step = contrast(hexToRgb(s.surface), card);
+  console.log('  --surface-sunken on --surface-card'.padEnd(34), sunken.toFixed(2).padStart(6), `(gate ≥${step.toFixed(2)})${ok(sunken, step)}`);
+  if (sunken < step)
+    fail(`base ${theme}: --surface-sunken on --surface-card is ${sunken.toFixed(2)}:1, below the --surface / --surface-card step of ${step.toFixed(2)}:1 — it would not read as recessed`);
   console.log();
 }
 

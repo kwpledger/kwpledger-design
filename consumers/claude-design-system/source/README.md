@@ -6,12 +6,12 @@ The shared identity for kwpledger.com, the `*.kwpledger.com` subdomains, and the
 
 The colors come in three layers, and each layer reaches exactly one layer down.
 
-1. **Palette:** `paper-*`, `sand-200`, `ink-*`, `teal-*`, `navy-*`. Raw values, named for what they are. **Never reference these from a component.**
-2. **Semantic:** `surface`, `surface-card`, `fg`, `fg-muted`, `accent`, `accent-hover`, `border`. Named for their job. **This is the layer you consume.**
+1. **Palette:** `paper-*`, `sand-*`, `ink-*`, `teal-*`, `navy-*`. Raw values, named for what they are. **Never reference these from a component.**
+2. **Semantic:** `surface`, `surface-card`, `surface-sunken`, `fg`, `fg-muted`, `accent`, `accent-hover`, `accent-fg`, `border`. Named for their job. **This is the layer you consume.**
 3. **Domain:** `--meal-breakfast`, `--macro-carbs` and the like. These live in the consuming app, never here, and map onto a semantic, categorical or status token, never onto a palette value.
 
-- Set the page on `surface` and raised panels on `surface-card`; body text in `fg`, secondary text in `fg-muted`; edges in `border`.
-- `accent` means *interactive*. Links, buttons, and one eyebrow per canvas. Hover is `accent-hover`.
+- Set the page on `surface` and raised panels on `surface-card`; anything recessed inside a card (progress tracks, chips, row hover) on `surface-sunken`; body text in `fg`, secondary text in `fg-muted`; edges in `border`.
+- `accent` means *interactive*. Links, buttons, and one eyebrow per canvas. Hover is `accent-hover`. Text on an accent fill is `accent-fg`, **never a literal white**: in dark the accent is a light fill and white on it is 2.23:1.
 - Theme a section by remapping the semantic layer on one wrapper. Never rename a token's meaning while keeping its name.
 - **Light/dark is user preference; channel or section identity is not.** Never wire the two to the same switch. Dark mode must never make the portal wear a channel's colors.
 - Light and dark are authored together, never derived. The dark register is deep navy-slate (`navy-900`), not black.
