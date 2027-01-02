@@ -35,13 +35,28 @@ Components in any consumer reference layer 2 only. A component that reaches for 
 ## 3. Naming
 
 - Palette: `--<family>-<weight>`, weights on the familiar 0–900 ramp. `--teal-700`, `--navy-900`.
-- Semantic: role words, no hue words. `--surface`, `--surface-card`, `--fg`, `--fg-muted`, `--accent`, `--accent-hover`, `--border`.
+- Semantic: role words, no hue words. `--surface`, `--surface-card`, `--surface-sunken`, `--fg`, `--fg-muted`, `--accent`, `--accent-hover`, `--accent-fg`, `--border`. `-fg` after a role means the foreground that goes *on* it, as in `--data-3-fg`.
 - Categorical: `--data-<n>-<role>` where `<role>` is `surface`, `fg`, or `border`. **Numbered, never named for the hue.** `--data-1` is not "the red one", it is the first slot. Naming it `--data-red` would smuggle meaning into a scale whose entire purpose is to carry none, and would make the value impossible to change.
 - Status: `--<success|warning|danger>-<role>`, same three roles. **Named for the meaning, never numbered** — the exact inverse of the categorical rule, and for the same reason: a status's meaning is fixed, so its name must be too.
 - Type: `--font-display`, `--font-body`, `--font-mono`, `--fw-display`, `--step--1` … `--step-4`. `--font-mono` (IBM Plex Mono, since v0.12.0) is for timers, figures and code, and is Regular 400 only: there is no bold or italic file, so mono text is set at 400 rather than at a weight the browser fakes (Kevin, 2026-10-22). `--font-hand` (kwp Handwriting) is Kevin's own handwriting, static 400 and 700, for rare cases where hand-drawn is the point; see [handwriting-font.md](handwriting-font.md).
 - Spacing: `--space-2xs` … `--space-2xl`, plus `--measure` and `--page`.
 
 No prefix (`--kwp-*`). These files are the base layer of every consumer; a prefix would be noise on every line and buys collision-safety this system does not need.
+
+### 3.1 `--surface-sunken` and `--accent-fg`
+
+Added in v0.18.0 (Kevin, 2026-11-25). `meal-planner` had defined both locally and measured them, and PlankVoice then hit the on-accent gap on its own, which is what makes them the system's business rather than one app's. The values are `meal-planner`'s.
+
+**`--accent-fg` is the text or icon on an `--accent` or `--accent-hover` fill.** It exists because `--accent` crosses the lightness midpoint between themes: `--teal-700` is a dark fill, `--teal-300` a light one. White on it is 7.81:1 in light and **2.23:1 in dark, 1.64:1 on hover**, so a hard-coded white label is unreadable in one theme and looks fine in the other. The rule behind the value: **the theme's extreme neutral on the far side of the accent's lightness**, `--paper-0` in light and `--navy-900` in dark. If `--accent` moves, this moves with it.
+
+It points at the palette, not at `--surface-card` and `--surface`, which hold the same two values today. That is a coincidence, and aliasing it would let a change to the card surface repaint every button label.
+
+**`--surface-sunken` is a surface recessed inside a card**: progress tracks, chips, row hover. The page is not a substitute, because it is nearly the card's own color (1.04:1 in light).
+
+- **It is darker than the card in light and lighter than it in dark**, the same inversion `--border` has. Pushing it darker in both gave 1.07:1 against the dark card, a track nobody could see.
+- It sits inside each neutral family, and took two new palette values: `--sand-100` (`#e5e3dd`) between `--paper-50` and `--sand-200`, and `--navy-700` (`#182b3c`) between `--navy-800` and `--navy-600`.
+- **Do not rely on `--border` to edge it.** The two are neighbors (1.03:1 light, 1.10:1 dark), so a hairline around a sunken element disappears. The fill is the edge.
+- Like `--border`, it is not a WCAG 1.4.11 claim (§7.2). If the recess is the only thing identifying a control, it needs a stronger stroke.
 
 ---
 
@@ -183,7 +198,9 @@ Enforced by `npm run verify`. Failing any gate exits non-zero.
 
 | Gate | Threshold | Why |
 | :-- | :-- | :-- |
-| Semantic text pairs (`--fg`, `--fg-muted`, `--accent` on both surfaces, both themes) | ≥ 4.5:1 | WCAG AA, normal text |
+| Semantic text pairs (`--fg`, `--fg-muted`, `--accent` on all three surfaces, both themes) | ≥ 4.5:1 | WCAG AA, normal text |
+| `--accent-fg` on `--accent` and on `--accent-hover`, both themes | ≥ 4.5:1 | §3.1 — the accent inverts, so one theme proves nothing about the other |
+| `--surface-sunken` on `--surface-card` | ≥ the same theme's `--surface` on `--surface-card` | §3.1 — a recess has to be at least as visible as the page/card step the system already has |
 | Categorical `fg` on its own `surface` | ≥ 4.5:1 | The label on the card |
 | Categorical `fg` on the page surface | ≥ 4.5:1 | The same token used as a bare legend label — consumers will do this |
 | Categorical `surface` on the page surface | ≥ 1.2:1 | The fill must be perceptible at all |
@@ -198,7 +215,7 @@ Enforced by `npm run verify`. Failing any gate exits non-zero.
 | Status parity | ≤ 0.25 | Same measured form as the categorical scale |
 | **Completeness — categorical** | all 8 slots × 3 roles × both themes | §7.3 — the gates above only check what they find |
 | **Completeness — light/dark parity** | both registers declare the same slot set | §7.3, and the "author light and dark together" rule |
-| **Completeness — status & semantic** | 3 status names × 3 roles, 5 semantic tokens, both themes | §7.3 |
+| **Completeness — status & semantic** | 3 status names × 3 roles, 8 semantic tokens, both themes | §7.3 |
 
 **Measured, as of the values in `tokens/`:**
 
@@ -209,6 +226,17 @@ Enforced by `npm run verify`. Failing any gate exits non-zero.
 | tint on page surface | 1.27 – 1.32 | 1.42 – 1.49 |
 | border on own tint | 1.37 – 1.41 | 1.68 – 1.73 |
 | **parity spread** | **0.045** | **0.067** |
+
+The v0.18.0 semantic pairs:
+
+| | light | dark |
+| :-- | :-- | :-- |
+| `--accent-fg` on `--accent` | 7.81 | 8.31 |
+| `--accent-fg` on `--accent-hover` | 10.08 | 11.30 |
+| `--fg` on `--surface-sunken` | 13.69 | 12.17 |
+| `--fg-muted` on `--surface-sunken` | 5.36 | 6.15 |
+| `--accent` on `--surface-sunken` | 6.09 | 6.50 |
+| `--surface-sunken` on `--surface-card` | 1.28 (gate 1.04) | 1.14 (gate 1.12) |
 
 Status layer, same measurements:
 

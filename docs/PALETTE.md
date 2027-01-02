@@ -12,14 +12,15 @@ This is a real deliverable, not a convenience. The only way these consumers stay
 
 Paste the relevant table into the prompt and say the colors are fixed. Something like:
 
-> Use exactly these colors and do not substitute or adjust them. Background `#fbfaf8`, cards `#ffffff`, body text `#1a1917`, secondary text `#5c5a57`, links and buttons `#0d5c58` with `#0a4a47` on hover, borders `#e3e0da`. In dark mode: background `#0a1420`, cards `#10202f`, body text `#e6ecf2`, secondary text `#9aabbb`, links and buttons `#5fbdb4` with `#8ad8d0` on hover, borders `#1e3245`.
+> Use exactly these colors and do not substitute or adjust them. Background `#fbfaf8`, cards `#ffffff`, body text `#1a1917`, secondary text `#5c5a57`, links and buttons `#0d5c58` with `#0a4a47` on hover, text on buttons `#ffffff`, progress tracks and chips inside cards `#e5e3dd`, borders `#e3e0da`. In dark mode: background `#0a1420`, cards `#10202f`, body text `#e6ecf2`, secondary text `#9aabbb`, links and buttons `#5fbdb4` with `#8ad8d0` on hover, text on buttons `#0a1420` (never white), progress tracks and chips inside cards `#182b3c`, borders `#1e3245`.
 >
 > Fonts: headings in Lora SemiBold (600), body in Hanken Grotesk, timers and figures in IBM Plex Mono Regular (400, never bold).
 
-**Two things that go wrong if you do not say them out loud:**
+**Three things that go wrong if you do not say them out loud:**
 
 1. **Name the heading weight.** Lora runs 400–700 and SemiBold 600 is the system's default for headings. Leave it unsaid and a generator picks its own, usually the browser's bold. Another weight is allowed when there is a reason for it. Outside 400–700 it gets faked.
 2. **Generators love to saturate.** If the output comes back brighter than these values, it has substituted its own palette. Say "do not adjust these colors" explicitly.
+3. **Button text flips in dark mode.** The dark accent is a light teal, so white on it is 2.23:1 and unreadable. Generators default to white in both modes; the dark one is `#0a1420`.
 
 ---
 
@@ -53,6 +54,7 @@ Do not use these directly in a component. They exist so the semantic roles below
 | :-- | :-- | :-- |
 | `--paper-0` | `#ffffff` | White |
 | `--paper-50` | `#fbfaf8` | Warm off-white — the light page |
+| `--sand-100` | `#e5e3dd` | Warm gray — light recessed areas |
 | `--sand-200` | `#e3e0da` | Warm gray — light borders |
 | `--ink-500` | `#5c5a57` | Warm mid gray — secondary text |
 | `--ink-900` | `#1a1917` | Near-black, warm — body text |
@@ -63,6 +65,7 @@ Do not use these directly in a component. They exist so the semantic roles below
 | `--navy-50` | `#e6ecf2` | Pale slate — dark-mode text |
 | `--navy-200` | `#9aabbb` | Mid slate — dark-mode secondary text |
 | `--navy-600` | `#1e3245` | Slate — dark-mode borders |
+| `--navy-700` | `#182b3c` | Navy-slate — dark-mode recessed areas |
 | `--navy-800` | `#10202f` | Deep navy — dark-mode cards |
 | `--navy-900` | `#0a1420` | Deepest navy — the dark page |
 
@@ -76,13 +79,15 @@ Do not use these directly in a component. They exist so the semantic roles below
 | :-- | :-- | :-- | :-- |
 | `--surface` | `#fbfaf8` | `#0a1420` | Page background |
 | `--surface-card` | `#ffffff` | `#10202f` | Cards, panels, raised areas |
+| `--surface-sunken` | `#e5e3dd` | `#182b3c` | Recessed inside a card: progress tracks, chips, row hover |
 | `--fg` | `#1a1917` | `#e6ecf2` | Body text |
 | `--fg-muted` | `#5c5a57` | `#9aabbb` | Secondary text, captions |
 | `--accent` | `#0d5c58` | `#5fbdb4` | Links, buttons, interactive |
 | `--accent-hover` | `#0a4a47` | `#8ad8d0` | Hover and active states |
+| `--accent-fg` | `#ffffff` | `#0a1420` | Text and icons on an accent fill |
 | `--border` | `#e3e0da` | `#1e3245` | Dividers, card edges |
 
-All text pairs meet WCAG AA. The weakest is `--fg-muted` on `--surface` at 6.59:1 in light — comfortably clear.
+All text pairs meet WCAG AA. The weakest is `--fg-muted` on `--surface-sunken` at 5.36:1 in light — still clear of 4.5:1.
 
 ---
 

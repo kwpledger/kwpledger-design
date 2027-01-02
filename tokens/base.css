@@ -44,6 +44,7 @@
   /* Warm neutrals — the light surface family */
   --paper-0: #ffffff;
   --paper-50: #fbfaf8;
+  --sand-100: #e5e3dd;
   --sand-200: #e3e0da;
   --ink-900: #1a1917;
   --ink-500: #5c5a57;
@@ -62,6 +63,7 @@
   /* Navy-slate — the dark surface family, hue ~206 */
   --navy-900: #0a1420;
   --navy-800: #10202f;
+  --navy-700: #182b3c;
   --navy-600: #1e3245;
   --navy-200: #9aabbb;
   --navy-50: #e6ecf2;
@@ -69,10 +71,16 @@
   /* ---- 2. Semantic — what components use. Light is the default. ---- */
   --surface: var(--paper-50);
   --surface-card: var(--paper-0);
+  /* Recessed INSIDE a card: progress tracks, chips, row hover. Like --border, it is
+     darker than the card in light and LIGHTER than it in dark. See SPEC.md §3.1. */
+  --surface-sunken: var(--sand-100);
   --fg: var(--ink-900);
   --fg-muted: var(--ink-500);
   --accent: var(--teal-700);
   --accent-hover: var(--teal-800);
+  /* Text and icons ON an --accent fill. Never hard-code white there: --accent is a
+     dark fill in light and a light fill in dark, where white is 2.23:1. */
+  --accent-fg: var(--paper-0);
   --border: var(--sand-200);
 
   /* Type */
@@ -147,10 +155,12 @@
   :root:not([data-theme="light"]) {
     --surface: var(--navy-900);
     --surface-card: var(--navy-800);
+    --surface-sunken: var(--navy-700);
     --fg: var(--navy-50);
     --fg-muted: var(--navy-200);
     --accent: var(--teal-300);
     --accent-hover: var(--teal-200);
+    --accent-fg: var(--navy-900);
     --border: var(--navy-600);
   }
 }
@@ -159,10 +169,12 @@
 :root[data-theme="dark"] {
   --surface: var(--navy-900);
   --surface-card: var(--navy-800);
+  --surface-sunken: var(--navy-700);
   --fg: var(--navy-50);
   --fg-muted: var(--navy-200);
   --accent: var(--teal-300);
   --accent-hover: var(--teal-200);
+  --accent-fg: var(--navy-900);
   --border: var(--navy-600);
 }
 

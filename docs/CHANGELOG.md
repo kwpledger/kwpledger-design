@@ -9,6 +9,14 @@ version below is real, not reconstructed. Dates are GitHub's release dates
 bumped `package.json`.
 
 
+## v0.18.0 — 2027-01-01
+
+- [x] Two new semantic tokens, both themes: `--surface-sunken`, a surface recessed inside a card (progress tracks, chips, row hover), and `--accent-fg`, the text on an accent fill. Kevin decided on 2026-11-25 that they belong in the shared system; `meal-planner` had defined both locally, and PlankVoice hit the on-accent gap on 2026-10-22. Values and derivations are `meal-planner`'s, re-measured here. SPEC §3.1.
+- [x] Two new palette values behind `--surface-sunken`: `--sand-100` `#e5e3dd` and `--navy-700` `#182b3c`.
+- [x] `npm run verify` gates them: `--accent-fg` on the accent and its hover, text on the recessed surface, and the recess at least as visible against the card as the page is. `--accent-hover` joins the tokens that must exist. Each has a failure case in `npm test`.
+
+A minor: tokens were added and no existing value moved, so a consumer that only bumps the pin sees no change. A consumer that defined either token locally should delete its copy, and one that hard-codes white on `--accent` should switch to `--accent-fg`, because white fails AA on the dark accent (2.23:1).
+
 ## v0.17.0 — 2026-12-10
 
 - [x] SPEC §8.1 settles two points left open in v0.16.0. A subdomain's landing page or title screen is held to the site form of the color rule, with the app latitude starting inside it. Status is not exempt in apps and games: §5.7 applies in full.

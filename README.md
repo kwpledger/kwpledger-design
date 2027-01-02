@@ -81,9 +81,11 @@ Import the tokens, then bridge the ones you want as utilities. Use `@theme inlin
 @theme inline {
   --color-surface: var(--surface);
   --color-surface-card: var(--surface-card);
+  --color-surface-sunken: var(--surface-sunken);
   --color-fg: var(--fg);
   --color-fg-muted: var(--fg-muted);
   --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
   --color-border: var(--border);
   --font-display: var(--font-display);
   --font-body: var(--font-body);
